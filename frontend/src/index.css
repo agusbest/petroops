@@ -1,0 +1,265 @@
+:root {
+  --deep: #12343b;
+  --series: #257de0;
+  --line: #dde3e4;
+  --bs-body-font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #f3f6f6;
+}
+
+.btn-primary {
+  --bs-btn-bg: #17606b;
+  --bs-btn-border-color: #17606b;
+  --bs-btn-hover-bg: var(--deep);
+  --bs-btn-hover-border-color: var(--deep);
+  --bs-btn-active-bg: var(--deep);
+  --bs-btn-disabled-bg: #17606b;
+  --bs-btn-disabled-border-color: #17606b;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #17606b;
+  --bs-btn-border-color: #17606b;
+  --bs-btn-hover-bg: #17606b;
+  --bs-btn-hover-border-color: #17606b;
+  --bs-btn-active-bg: var(--deep);
+}
+
+.topbar {
+  background: var(--deep);
+  color: #fff;
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.6rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.topbar nav {
+  display: flex;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.topbar nav a {
+  color: #c5d6d8;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+}
+
+.topbar nav a:hover,
+.topbar nav a.active {
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.1rem;
+  overflow: hidden;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 650;
+}
+
+.stat-value small {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--bs-secondary-color);
+}
+
+.chart {
+  position: relative;
+}
+
+.chart svg {
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart text {
+  font-size: 12px;
+  fill: #666;
+}
+
+.chart .grid {
+  stroke: #e8ecec;
+}
+
+.chart .line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.chart .crosshair {
+  stroke: #9aa5a6;
+}
+
+.chart .dot {
+  fill: var(--series);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.chart-tip {
+  position: absolute;
+  top: 8px;
+  pointer-events: none;
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 56px;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.bar {
+  height: 14px;
+  background: var(--series);
+  border-radius: 0 4px 4px 0;
+}
+
+.modal-box {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  border: 0;
+  border-radius: 12px;
+  padding: 1.4rem;
+}
+
+.modal-box::backdrop {
+  background: rgb(10 30 34 / 55%);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+}
+
+.facts dt {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.downtime-row {
+  display: grid;
+  grid-template-columns: 1.3fr 90px 1.5fr auto;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--deep);
+}
+
+.login .panel {
+  width: min(380px, 100%);
+  padding: 2rem;
+}
+
+.demo-accounts {
+  margin-top: 1.25rem;
+  padding: 0.875rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 575px) {
+  .topbar nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .account {
+    margin-left: auto;
+  }
+
+  .downtime-row {
+    grid-template-columns: 1fr 90px;
+  }
+
+  .chart text {
+    font-size: 20px;
+  }
+
+  .bar-row {
+    grid-template-columns: 120px 1fr 48px;
+  }
+}

@@ -1,0 +1,21 @@
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/TestResults/
+
+# Node
+**/node_modules/
+**/dist/
+
+# Secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
