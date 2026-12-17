@@ -24,6 +24,17 @@ Laporan harian yang dikirim lewat spreadsheet rawan salah hitung, dobel, atau be
 
 Semua peran dapat melihat dashboard, menyaring laporan, dan mengekspor CSV.
 
+## Integritas data
+
+Beberapa aturan dijaga di server dan database, bukan hanya di tampilan:
+
+- **Satu laporan per sumur per hari.** Unique index di database mencegah laporan ganda. Kalau dua permintaan masuk bersamaan, satu berhasil dan yang lain mendapat 409.
+- **Pembuat laporan tidak boleh menyetujui laporannya sendiri.** Pemisahan tugas ini dicek di server.
+- **Dua orang tidak bisa saling menimpa.** Perubahan laporan memakai `xmin` PostgreSQL sebagai optimistic concurrency token. Versi yang sudah usang ditolak dengan 409.
+- **Hanya hari yang lengkap yang dihitung.** Dashboard dan alokasi melewati hari yang masih punya laporan belum disetujui, supaya angkanya tidak turun palsu.
+- **Alokasi selalu tepat.** Pembulatan memakai metode largest remainder, sehingga jumlah semua sumur sama dengan volume meter.
+- **Ekspor CSV aman dari formula injection.**
+
 ## Teknologi
 
 - C# / ASP.NET Core 10, Entity Framework Core 10
